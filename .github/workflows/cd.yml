@@ -69,5 +69,40 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: |
-            NEXT_PUBLIC_APP_URL=https://app.invoiceflow.example.com
-            NEXT_PUBLIC_LANDING_API_URL=https://api.invoiceflow.example.com
+            NEXT_PUBLIC_APP_URL=${{ vars.NEXT_PUBLIC_APP_URL }}
+            NEXT_PUBLIC_LANDING_API_URL=${{ vars.NEXT_PUBLIC_LANDING_API_URL }}
+
+  # ───────────────────── Deploy to EC2 ───────────────
+  deploy:
+    name: Deploy to EC2
+    needs: [docker-backend, docker-frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy files to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "docker-compose.yml,scripts/deploy.sh"
+          target: /opt/landing
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script_stop: true
+          envs: GITHUB_REPOSITORY
+          script: |
+            export GHCR_TOKEN="${{ secrets.GITHUB_TOKEN }}"
+            export GHCR_USER="${{ github.actor }}"
+            export GITHUB_REPO="${{ github.repository }}"
+            export CORS_ORIGINS="${{ vars.CORS_ORIGINS }}"
+            export ADMIN_TOKEN="${{ secrets.ADMIN_TOKEN }}"
+            chmod +x /opt/landing/scripts/deploy.sh
+            cd /opt/landing
+            bash scripts/deploy.sh "${{ github.repository }}"

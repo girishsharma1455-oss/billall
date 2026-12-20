@@ -1,0 +1,28 @@
+services:
+  backend:
+    image: ghcr.io/${GITHUB_REPO}/backend:latest
+    container_name: landing-backend
+    restart: unless-stopped
+    ports:
+      - "4010:4010"
+    environment:
+      - NODE_ENV=production
+      - PORT=4010
+      - CORS_ORIGINS=${CORS_ORIGINS}
+      - ADMIN_TOKEN=${ADMIN_TOKEN}
+      - LEADS_FILE=/data/leads.json
+    volumes:
+      - leads-data:/data
+
+  frontend:
+    image: ghcr.io/${GITHUB_REPO}/frontend:latest
+    container_name: landing-frontend
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=production
+      - PORT=3002
+
+volumes:
+  leads-data:
