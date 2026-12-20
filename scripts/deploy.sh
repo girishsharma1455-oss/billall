@@ -20,19 +20,19 @@ docker image prune -f
 
 echo "── Health check ──"
 sleep 5
-if curl -sf http://localhost/health > /dev/null; then
-  echo "Nginx + Backend: healthy"
+if curl -sf http://localhost:4010/health > /dev/null; then
+  echo "Backend: healthy"
 else
-  echo "UNHEALTHY" >&2
-  docker compose logs --tail=20
+  echo "Backend: UNHEALTHY" >&2
+  docker compose logs --tail=20 backend
   exit 1
 fi
 
-if curl -sf http://localhost > /dev/null; then
-  echo "Nginx + Frontend: healthy"
+if curl -sf http://localhost:3002 > /dev/null; then
+  echo "Frontend: healthy"
 else
-  echo "UNHEALTHY" >&2
-  docker compose logs --tail=20
+  echo "Frontend: UNHEALTHY" >&2
+  docker compose logs --tail=20 frontend
   exit 1
 fi
 
