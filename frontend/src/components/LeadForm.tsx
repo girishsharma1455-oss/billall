@@ -77,7 +77,7 @@ export default function LeadForm() {
   return (
     <div className="contact-card" id="request-demo">
       <h3>Book a walkthrough</h3>
-      <p className="sub">Tell us about your AP workflow and we&apos;ll show you InvoiceFlow on your own invoice emails.</p>
+      <p className="sub">Tell us about how your company works today and we&apos;ll show you FlowOps on your own projects.</p>
       <form onSubmit={onSubmit} noValidate={false}>
         <div className="form-grid">
           <div className="form-field">
@@ -127,9 +127,9 @@ export default function LeadForm() {
             />
           </div>
           <div className="form-field">
-            <label htmlFor="lead-size">Invoices per month</label>
+            <label htmlFor="lead-size">Team size</label>
             <select id="lead-size" name="teamSize" value={teamSize} onChange={(e) => setTeamSize(e.target.value)}>
-              <option value="">Select volume</option>
+              <option value="">Select team size</option>
               {TEAM_SIZES.map((s) => (
                 <option key={s} value={s}>
                   {s}
@@ -142,7 +142,7 @@ export default function LeadForm() {
             <textarea
               id="lead-message"
               name="message"
-              placeholder="We receive ~400 vendor invoices per month across two shared Gmail inboxes and reconcile them in spreadsheets..."
+              placeholder="We coordinate projects across four teams and track work in spreadsheets and chat threads..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               maxLength={2000}

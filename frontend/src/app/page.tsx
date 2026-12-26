@@ -1,4 +1,8 @@
 import LeadForm from '@/components/LeadForm';
+import TeamTabs from '@/components/TeamTabs';
+import Hero3D from '@/components/three/Hero3D';
+import MagneticLink from '@/components/MagneticLink';
+import ScrollAnimations from '@/components/ScrollAnimations';
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001';
 const REGISTER_URL = `${APP_URL}/register`;
@@ -15,13 +19,14 @@ function Icon({ d, size = 20 }: { d: string; size?: number }) {
 const ICONS = {
   inbox: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
   scan: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+  doc: 'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 2v6h6M16 13H8M16 17H8M10 9H8',
+  chart: 'M3 3v18h18M8 17V9M13 17V5M18 17v-7',
   shield: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
   link: 'M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5m8.156-2.5l1.5-1.5a4 4 0 015.656 5.656l-3 3a4 4 0 01-5.656 0',
-  card: 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z',
   chat: 'M8 10h.01M12 10h.01M16 10h.01M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z',
   check: 'M20 6L9 17l-5-5',
   bolt: 'M13 10V3L4 14h7v7l9-11h-7z',
-  lock: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+  lock: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
   server: 'M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7c0-2.21-3.582-4-8-4S4 4.79 4 7zm0 5c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4',
   history: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
   arrow: 'M5 12h14M13 6l6 6-6 6',
@@ -32,123 +37,172 @@ const ICONS = {
 
 const FEATURES = [
   {
-    icon: ICONS.inbox,
-    title: 'Gmail & IMAP ingestion',
-    body: 'Connect a Gmail inbox with one-click OAuth or any IMAP mailbox with an app password. InvoiceFlow reads incoming mail and attachments automatically.',
-  },
-  {
     icon: ICONS.scan,
-    title: 'Structured invoice extraction',
-    body: 'Vendor, invoice number, dates, PO, currency, tax, totals, line items, and bank details are pulled out of PDFs and email bodies into clean records.',
+    title: 'Projects & tasks',
+    body: 'Plan initiatives, assign owners, and track every deliverable with statuses, priorities, due dates, and dependencies — no more lost follow-ups.',
   },
   {
-    icon: ICONS.shield,
-    title: 'Duplicate & fraud detection',
-    body: 'Catch duplicate invoice numbers and files, changed bank accounts, unverified vendors, and tax or line-item totals that do not add up.',
+    icon: ICONS.doc,
+    title: 'Docs & knowledge',
+    body: 'Specs, SOPs, policies, and decisions live next to the work they belong to, searchable by the whole company instead of buried in drives and threads.',
   },
   {
-    icon: ICONS.link,
-    title: 'PO & vendor matching',
-    body: 'Match each invoice against purchase orders and known vendors. Flag missing POs, vendor mismatches, over-billing, and unexpected amounts.',
-  },
-  {
-    icon: ICONS.card,
-    title: 'Payments & reconciliation',
-    body: 'Record payments against one or more invoices, surface unmatched or duplicate payments, and keep invoice status in sync with the ledger.',
+    icon: ICONS.sparkle,
+    title: 'Goals & OKRs',
+    body: 'Connect company goals to the projects and tasks that move them. Everyone sees how today’s work ladders up to this quarter’s targets.',
   },
   {
     icon: ICONS.chat,
-    title: 'Reminders & AI assistant',
-    body: 'See what is due this week, overdue today, or at risk. Ask questions about your payables in plain English and get answers from your workspace data.',
+    title: 'Chat & communication',
+    body: 'Updates, handoffs, and decisions happen in context — attached to the project or task, not scattered across inboxes and side conversations.',
   },
+  {
+    icon: ICONS.chart,
+    title: 'Dashboards & reporting',
+    body: 'Live workload, timelines, capacity, and progress in one view. Spot overloaded teams and slipping milestones before they become missed launches.',
+  },
+  {
+    icon: ICONS.bolt,
+    title: 'Automations & integrations',
+    body: 'Route approvals, trigger handoffs, send reminders, and connect the tools you already use — routine operations run themselves.',
+  },
+];
+
+const PAINS = [
+  {
+    icon: ICONS.link,
+    title: 'Work lives everywhere',
+    body: 'Tasks in one app, docs in another, decisions buried in chat threads. Nobody has the full picture — and follow-ups fall through the cracks.',
+  },
+  {
+    icon: ICONS.chat,
+    title: 'Updates are a meeting tax',
+    body: "Status is trapped in people's heads, so teams burn hours in meetings and message threads just to find out what happened yesterday.",
+  },
+  {
+    icon: ICONS.scan,
+    title: 'Nothing is findable',
+    body: 'When the plan, the file, and the approval live in three places, finding the latest version becomes a project of its own.',
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      'We replaced four tools with FlowOps. For the first time, I can see every project, owner, and deadline in one view — our weekly status meeting just disappeared.',
+    name: 'Jane Cooper',
+    role: 'Chief Operating Officer, Example Corp',
+    initials: 'JC',
+  },
+  {
+    quote:
+      "Onboarding used to live in a spreadsheet and someone's inbox. Now every new hire gets the same structured first week, and managers always know what's done.",
+    name: 'Marcus Lee',
+    role: 'Head of People, Sample Industries',
+    initials: 'ML',
+  },
+  {
+    quote:
+      'Product, marketing, and support finally plan launches together. Blockers show up in the dashboard weeks before they would have blown up the roadmap.',
+    name: 'Priya Sharma',
+    role: 'VP Product, Placeholder Labs',
+    initials: 'PS',
+  },
+];
+
+const FLOW_STATS = [
+  { value: '10,000+', label: 'teams operating in FlowOps*' },
+  { value: '6 hrs', label: 'saved per employee weekly*' },
+  { value: '99.99%', label: 'uptime SLA on Business plans*' },
+  { value: '4.8/5', label: 'average customer rating*' },
 ];
 
 const STEPS = [
   {
-    title: 'Connect your AP mailbox',
-    body: 'Link a Gmail account through OAuth or add an IMAP mailbox. You can also upload invoices directly from the admin panel.',
+    title: 'Structure your work',
+    body: 'Create a workspace for your company, then teams and projects inside it. Give every task an owner, a status, and a deadline.',
   },
   {
-    title: 'Let InvoiceFlow extract & validate',
-    body: 'Every email and attachment is parsed into an invoice record, deduplicated, and checked against a library of AP audit rules.',
+    title: 'Bring people & context together',
+    body: 'Invite your team and attach docs, files, and conversations to the work itself, so nothing lives in someone’s inbox or memory.',
   },
   {
-    title: 'Reconcile, pay & audit',
-    body: 'Allocate payments, review open findings, track overdue balances, and export a clean audit trail for month-end.',
+    title: 'Run, measure & improve',
+    body: 'Dashboards show what’s on track and what’s stuck. Automations keep handoffs moving while you reprioritize with full visibility.',
   },
 ];
 
-const AUDIT_ITEMS = [
-  { title: 'Duplicate invoice number', detail: 'INV-2048 appears twice from the same vendor', sev: 'High', cls: 'sev-high' },
-  { title: 'Bank account changed', detail: 'Vendor bank details differ from the last approved invoice', sev: 'High', cls: 'sev-high' },
-  { title: 'Missing purchase order', detail: 'Invoice total exceeds the approval threshold with no PO on file', sev: 'Medium', cls: 'sev-med' },
-  { title: 'Signed & matched', detail: 'Invoice INV-2041 matched PO-118 and recorded payment in full', sev: 'Resolved', cls: 'sev-ok' },
+const OPS_ITEMS = [
+  { title: 'Task blocked 6 days', detail: 'Legal review is waiting on the vendor contract', sev: 'High', cls: 'sev-high' },
+  { title: 'Capacity risk', detail: 'Design team is at 110% this sprint', sev: 'High', cls: 'sev-high' },
+  { title: 'Milestone moved', detail: 'Launch date shifted to Sep 22 — dependencies updated', sev: 'Medium', cls: 'sev-med' },
+  { title: 'Goal updated', detail: 'Q3 revenue-ops goal reached 76% with two weeks left', sev: 'On track', cls: 'sev-ok' },
 ];
 
 const SECURITY = [
-  { icon: ICONS.lock, title: 'Scoped OAuth access', body: "Gmail access is read-only and limited to the scope you approve on Google's consent screen. Disconnect at any time." },
-  { icon: ICONS.server, title: 'Workspace isolation', body: 'Tenants, invoices, mailboxes, and audit findings are isolated per workspace with authenticated API access.' },
-  { icon: ICONS.shield, title: 'Protected credentials', body: 'Passwords are stored as salted scrypt hashes. OAuth tokens stay in the backend and are never exposed to the browser.' },
-  { icon: ICONS.history, title: 'Full activity trail', body: 'Every ingest, sync, audit run, payment, and status change is recorded in an activity log you can review.' },
+  { icon: ICONS.lock, title: 'Roles & permissions', body: 'Granular access per workspace and team. People see the work they need — and nothing they shouldn’t.' },
+  { icon: ICONS.server, title: 'Workspace isolation', body: 'Teams, projects, and documents are separated per workspace with authenticated access throughout.' },
+  { icon: ICONS.shield, title: 'Protected accounts', body: 'Strong password hashing and secure sessions keep every account locked down by default.' },
+  { icon: ICONS.history, title: 'Full activity trail', body: 'Every status change, approval, assignment, and edit is recorded in an activity log you can review.' },
 ];
 
 const PLANS = [
   {
-    name: 'Starter',
+    name: 'Free',
     price: '$0',
     cadence: 'forever',
-    desc: 'For trying InvoiceFlow on your own mailbox and first invoices.',
+    desc: 'For individuals and small teams getting organized in one place.',
     cta: 'Start free',
     href: REGISTER_URL,
     featured: false,
-    features: ['1 mailbox connection', 'Up to 50 invoices / month', 'Core audit rules', 'Invoice PDF uploads', 'Email reminders feed'],
+    features: ['1 workspace', 'Unlimited personal tasks', 'List & Board views', 'Core integrations', 'Community support'],
   },
   {
-    name: 'Growth',
+    name: 'Team',
     price: '$49',
     cadence: 'per month',
-    desc: 'For lean finance teams processing invoices every week.',
+    desc: 'For companies that run their daily operations in FlowOps.',
     cta: 'Start free trial',
     href: REGISTER_URL,
     featured: true,
-    features: ['3 mailbox connections', 'Up to 1,000 invoices / month', 'All audit rules & findings', 'Payment reconciliation & allocation', 'AI workspace assistant', 'Priority email support'],
+    features: ['Unlimited workspaces & projects', 'Docs, goals & chat', 'Dashboards & automations', 'Guest access for partners', 'Priority support'],
   },
   {
-    name: 'Scale',
+    name: 'Business',
     price: 'Custom',
     cadence: 'annual billing',
-    desc: 'For multi-entity teams that need volume, controls, and onboarding.',
+    desc: 'For organizations that need control, security, and scale.',
     cta: 'Talk to sales',
     href: '#request-demo',
     featured: false,
-    features: ['Unlimited mailboxes & volume', 'SSO and role-based access', 'Audit exports & custom rules', 'Dedicated onboarding', 'Support SLA'],
+    features: ['SSO / SAML sign-on', 'Granular roles & permissions', 'Audit log & exports', 'Dedicated onboarding', 'Support SLA'],
   },
 ];
 
 const FAQS = [
   {
-    q: 'Which email providers can I connect?',
-    a: 'Gmail accounts can connect with one-click Google OAuth. Any mailbox that supports IMAP — Outlook / Microsoft 365, Zoho, Yahoo, Google Workspace, or a custom domain — works through the IMAP connection form using your provider host and an app password. You can also upload invoice files directly.',
+    q: 'What can I run in FlowOps?',
+    a: 'Projects, tasks, docs, goals, chat, dashboards, and automations for any team — product, marketing, sales, HR, IT, operations, or leadership. If your company coordinates work, it can run in FlowOps.',
   },
   {
-    q: 'What happens to my emails and attachments?',
-    a: 'InvoiceFlow reads messages from the mailbox folders you configure, stores the email metadata and extracted invoice records in your workspace database, and keeps invoice attachments for processing. We never sell your data or use it for advertising. See the Privacy Policy for details on Google Limited Use.',
+    q: 'How is this different from scattered tools and chat apps?',
+    a: 'In FlowOps the work, the documents, and the conversation about them live together. A decision made in chat stays attached to the task it belongs to, so nobody has to reconstruct context from five different apps.',
   },
   {
-    q: 'How accurate is invoice extraction?',
-    a: 'InvoiceFlow uses a deterministic parser for common invoice layouts, totals, dates, invoice numbers, PO numbers, and bank details, with an optional LLM fallback when configured. Extraction confidence is visible and every extracted field stays reviewable in the admin panel.',
+    q: 'Can I migrate from spreadsheets or another tool?',
+    a: 'Yes. Import your existing projects and task lists, then structure them into workspaces, teams, and statuses. Our team can help you plan the migration during onboarding.',
   },
   {
-    q: 'Does it send payments automatically?',
-    a: 'No. InvoiceFlow records payments and allocations you enter, and it flags issues before money goes out the door. It does not connect to your bank or initiate transfers.',
+    q: 'Who is FlowOps for?',
+    a: 'From two-person startups to multi-department companies. Start free with one workspace, and add teams, permissions, and automations as you grow.',
   },
   {
-    q: 'Can I cancel or disconnect a mailbox later?',
-    a: 'Yes. Gmail can be disconnected from the Inbox page, which stops access and clears stored OAuth tokens. You remain in control of your workspace data and can request deletion at any time.',
+    q: 'How do security and permissions work?',
+    a: 'Access is controlled per workspace and team with role-based permissions, and every change is recorded in an activity log. Business plans add SSO/SAML and advanced controls.',
   },
   {
     q: 'Is there a free plan?',
-    a: 'Yes — the Starter plan is free and lets you connect one mailbox and process up to 50 invoices per month so you can test the audit checks on real invoices.',
+    a: 'Yes — the Free plan is free forever, with no credit card required, so you can run real projects in FlowOps before paying anything.',
   },
 ];
 
@@ -157,24 +211,25 @@ export default function LandingPage() {
     <>
       <header className="site-header">
         <div className="container">
-          <a className="brand" href="#top" aria-label="InvoiceFlow AI home">
-            <span className="brand-mark">L</span>
-            InvoiceFlow AI
-            <small>AP Audit</small>
+          <a className="brand" href="#top" aria-label="FlowOps home">
+            <span className="brand-mark">F</span>
+            FlowOps
+            <small>Workspace</small>
           </a>
           <nav className="nav-links" aria-label="Primary">
             <a href="#features">Features</a>
             <a href="#how-it-works">How it works</a>
+            <a href="#teams">Teams</a>
             <a href="#security">Security</a>
             <a href="#pricing">Pricing</a>
             <a href="#faq">FAQ</a>
           </nav>
           <div className="nav-actions">
             <a className="btn btn-ghost" href={LOGIN_URL}>
-              Sign in
+              Log in
             </a>
             <a className="btn btn-primary" href={REGISTER_URL}>
-              Start free
+              Get started
             </a>
           </div>
         </div>
@@ -183,50 +238,51 @@ export default function LandingPage() {
       <main id="top">
         {/* Hero */}
         <section className="hero">
+          <Hero3D />
           <div className="container">
             <div>
-              <div className="eyebrow">
+              <div className="eyebrow" data-hero>
                 <span className="eyebrow-dot" />
-                AI-powered accounts payable audit
+                Company operations, in one workspace
               </div>
-              <h1>
-                Turn invoice inbox chaos into <span className="grad">audit-ready books.</span>
+              <h1 data-hero>
+                Every task. Every team. <span className="grad">One operating system.</span>
               </h1>
-              <p className="hero-sub">
-                InvoiceFlow AI reads invoice emails from Gmail or any IMAP mailbox, extracts every invoice field, reconciles payments,
-                and flags duplicates, fraud, and PO mismatches before money leaves your account.
+              <p className="hero-sub" data-hero>
+                FlowOps brings projects, tasks, docs, goals, chat, and dashboards into a single workspace — so your whole
+                company moves in sync instead of chasing updates across tools.
               </p>
-              <div className="hero-ctas">
-                <a className="btn btn-primary btn-lg" href={REGISTER_URL}>
-                  Create your workspace
+              <div className="hero-ctas" data-hero>
+                <MagneticLink className="btn btn-primary btn-lg" href={REGISTER_URL}>
+                  Get started — it&apos;s free
                   <Icon d={ICONS.arrow} size={17} />
-                </a>
+                </MagneticLink>
                 <a className="btn btn-ghost btn-lg" href="#request-demo">
-                  Book a walkthrough
+                  Book a demo
                 </a>
               </div>
-              <ul className="hero-points">
+              <ul className="hero-points" data-hero>
                 <li>
-                  <Icon d={ICONS.check} size={15} /> Gmail OAuth &amp; IMAP in minutes
+                  <Icon d={ICONS.check} size={15} /> Free forever plan
                 </li>
                 <li>
-                  <Icon d={ICONS.check} size={15} /> No card required
+                  <Icon d={ICONS.check} size={15} /> No credit card required
                 </li>
                 <li>
-                  <Icon d={ICONS.check} size={15} /> Your data stays in your workspace
+                  <Icon d={ICONS.check} size={15} /> Set up in minutes
                 </li>
               </ul>
             </div>
 
-            <div className="preview-shell" aria-hidden="true">
+            <div className="preview-shell" aria-hidden="true" data-hero>
               <div className="preview-glow" />
               <div className="float-chip chip-a">
                 <span className="chip-icon">
                   <Icon d={ICONS.shield} size={15} />
                 </span>
                 <span>
-                  Duplicate blocked
-                  <small>INV-2048 · same vendor &amp; amount</small>
+                  Blocker cleared
+                  <small>Legal review · vendor contract signed</small>
                 </span>
               </div>
               <div className="float-chip chip-b">
@@ -234,8 +290,8 @@ export default function LandingPage() {
                   <Icon d={ICONS.check} size={15} />
                 </span>
                 <span>
-                  Payment matched
-                  <small>PO-118 · INV-2041 · $4,820.00</small>
+                  Goal on track
+                  <small>Q3 launch · 76% complete</small>
                 </span>
               </div>
               <div className="preview-card">
@@ -245,65 +301,65 @@ export default function LandingPage() {
                     <span />
                     <span />
                   </div>
-                  <div className="preview-title">Payables overview · This month</div>
+                  <div className="preview-title">Operations overview · This week</div>
                   <div className="preview-pill">Live</div>
                 </div>
                 <div className="preview-stats">
                   <div className="stat">
-                    <div className="stat-label">Invoices</div>
-                    <div className="stat-value">248</div>
-                    <div className="stat-delta">+18 this week</div>
+                    <div className="stat-label">Active projects</div>
+                    <div className="stat-value">24</div>
+                    <div className="stat-delta">+3 this week</div>
                   </div>
                   <div className="stat">
-                    <div className="stat-label">Open findings</div>
-                    <div className="stat-value">7</div>
-                    <div className="stat-delta warn">3 high priority</div>
+                    <div className="stat-label">Tasks due today</div>
+                    <div className="stat-value">18</div>
+                    <div className="stat-delta warn">5 overdue</div>
                   </div>
                   <div className="stat">
-                    <div className="stat-label">Due in 7 days</div>
-                    <div className="stat-value">$38.4k</div>
-                    <div className="stat-delta">12 invoices</div>
+                    <div className="stat-label">Team capacity</div>
+                    <div className="stat-value">82%</div>
+                    <div className="stat-delta">+6 pts vs last week</div>
                   </div>
                 </div>
                 <div className="preview-list">
                   <div className="invoice-row">
                     <div className="invoice-main">
-                      <div className="invoice-vendor">Acme Cloud Services</div>
-                      <div className="invoice-meta">INV-2041 · PO-118 · Due Dec 28</div>
+                      <div className="invoice-vendor">Website relaunch</div>
+                      <div className="invoice-meta">OPS-118 · Marketing · Due Fri</div>
                     </div>
                     <div className="invoice-right">
-                      <div className="invoice-amount">$4,820.00</div>
-                      <span className="tag tag-green">Matched</span>
+                      <div className="invoice-amount">12 of 16 tasks</div>
+                      <span className="tag tag-green">On track</span>
                     </div>
                   </div>
                   <div className="invoice-row">
                     <div className="invoice-main">
-                      <div className="invoice-vendor">Northwind Supplies</div>
-                      <div className="invoice-meta">INV-2048 · Due Dec 22</div>
+                      <div className="invoice-vendor">Vendor onboarding</div>
+                      <div className="invoice-meta">OPS-204 · Procurement · Waiting on legal</div>
                     </div>
                     <div className="invoice-right">
-                      <div className="invoice-amount">$1,260.00</div>
-                      <span className="tag tag-red">Duplicate</span>
+                      <div className="invoice-amount">Blocked 6d</div>
+                      <span className="tag tag-red">Blocked</span>
                     </div>
                   </div>
                   <div className="invoice-row">
                     <div className="invoice-main">
-                      <div className="invoice-vendor">Meridian Freight</div>
-                      <div className="invoice-meta">INV-2053 · No PO on file</div>
+                      <div className="invoice-vendor">Hiring plan Q3</div>
+                      <div className="invoice-meta">People · No owner assigned</div>
                     </div>
                     <div className="invoice-right">
-                      <div className="invoice-amount">$9,115.50</div>
-                      <span className="tag tag-amber">Needs PO</span>
+                      <div className="invoice-amount">Unassigned</div>
+                      <span className="tag tag-amber">Needs owner</span>
                     </div>
                   </div>
                   <div className="invoice-row">
                     <div className="invoice-main">
-                      <div className="invoice-vendor">Brightline Media</div>
-                      <div className="invoice-meta">INV-2055 · Bank details changed</div>
+                      <div className="invoice-vendor">Product release 2.4</div>
+                      <div className="invoice-meta">Engineering · Milestone Sep 22</div>
                     </div>
                     <div className="invoice-right">
-                      <div className="invoice-amount">$2,300.00</div>
-                      <span className="tag tag-red">Review</span>
+                      <div className="invoice-amount">In sprint</div>
+                      <span className="tag tag-indigo">In progress</span>
                     </div>
                   </div>
                 </div>
@@ -314,37 +370,62 @@ export default function LandingPage() {
 
         {/* Trust bar */}
         <section className="trust-bar" aria-label="Highlights">
-          <div className="container">
+          <div className="container" data-reveal>
             <div className="trust-item">
               <Icon d={ICONS.inbox} />
-              Gmail OAuth &amp; IMAP sync
+              One workspace for work
             </div>
             <div className="trust-item">
               <Icon d={ICONS.bolt} />
-              Real-time extraction
+              Automations built in
             </div>
             <div className="trust-item">
               <Icon d={ICONS.shield} />
-              20+ audit checks
+              Roles &amp; permissions
             </div>
             <div className="trust-item">
               <Icon d={ICONS.globe} />
-              Multi-currency invoices
+              Every team, everywhere
             </div>
+          </div>
+        </section>
+
+        {/* Problem (ported from flowops-landing) */}
+        <section className="section" id="problem" aria-label="The problem">
+          <div className="container">
+            <div className="section-head" data-reveal>
+              <div className="kicker">The problem</div>
+              <h2>Scattered tools. Stalled projects.</h2>
+              <p>Most companies don&apos;t have a people problem — they have a coordination problem. Work sprawls across tools, context gets lost, and priorities quietly drift out of sync.</p>
+            </div>
+            <div className="features-grid">
+              {PAINS.map((pain, i) => (
+                <article className="feature-card" key={pain.title} data-reveal data-delay={(i * 0.08).toFixed(2)}>
+                  <div className="feature-icon">
+                    <Icon d={pain.icon} />
+                  </div>
+                  <h3>{pain.title}</h3>
+                  <p>{pain.body}</p>
+                </article>
+              ))}
+            </div>
+            <p className="problem-note" data-reveal>
+              FlowOps replaces the sprawl with one connected workspace — where every project, doc, and decision stays in context.
+            </p>
           </div>
         </section>
 
         {/* Features */}
         <section className="section" id="features">
           <div className="container">
-            <div className="section-head">
-              <div className="kicker">Everything AP needs</div>
-              <h2>From shared inbox to clean ledger, without the spreadsheet chase</h2>
-              <p>One workspace for your invoice inbox, vendor records, payments, and audit findings.</p>
+            <div className="section-head" data-reveal>
+              <div className="kicker">Everything work needs</div>
+              <h2>Replace fragmented tools with one operating workspace</h2>
+              <p>Projects, docs, goals, chat, and dashboards — connected, instead of copied between apps.</p>
             </div>
             <div className="features-grid">
-              {FEATURES.map((f) => (
-                <article className="feature-card" key={f.title}>
+              {FEATURES.map((f, i) => (
+                <article className="feature-card" key={f.title} data-reveal data-delay={(i * 0.08).toFixed(2)}>
                   <div className="feature-icon">
                     <Icon d={f.icon} />
                   </div>
@@ -356,17 +437,20 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Teams (ported from flowops-landing TeamTabs) */}
+        <TeamTabs />
+
         {/* How it works */}
         <section className="section section-soft" id="how-it-works">
           <div className="container">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <div className="kicker">How it works</div>
               <h2>Up and running in three steps</h2>
-              <p>No lengthy implementation. Connect a mailbox and let InvoiceFlow build your audit trail.</p>
+              <p>No lengthy implementation. Structure your work once, and let FlowOps keep it moving.</p>
             </div>
             <div className="steps">
               {STEPS.map((s, i) => (
-                <article className="step-card" key={s.title}>
+                <article className="step-card" key={s.title} data-reveal data-delay={(i * 0.1).toFixed(2)}>
                   <div className="step-num">{i + 1}</div>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
@@ -376,15 +460,15 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Split: audit showcase */}
+        {/* Split: operations command center */}
         <section className="section" id="audit">
-          <div className="container split">
+          <div className="container split" data-reveal>
             <div>
-              <div className="kicker">Built-in audit engine</div>
-              <h2>Every invoice leaves an audit trail</h2>
+              <div className="kicker">Operations command center</div>
+              <h2>See every operation, in real time</h2>
               <p className="lead">
-                InvoiceFlow checks each incoming invoice against the things that actually cost AP teams money — and keeps every
-                finding documented until someone resolves it.
+                FlowOps keeps every project, owner, deadline, and dependency visible in one place — so problems surface while
+                they are still small, not at the deadline.
               </p>
               <ul className="check-list">
                 <li>
@@ -392,7 +476,7 @@ export default function LandingPage() {
                     <Icon d={ICONS.check} size={13} />
                   </span>
                   <span>
-                    <strong>Duplicate detection</strong> across invoice numbers, vendors, and uploaded files.
+                    <strong>Workload visibility</strong> — see who is overloaded, what is blocked, and what has gone stale.
                   </span>
                 </li>
                 <li>
@@ -400,7 +484,7 @@ export default function LandingPage() {
                     <Icon d={ICONS.check} size={13} />
                   </span>
                   <span>
-                    <strong>Vendor risk checks</strong> for unverified suppliers, blocked vendors, and bank-account changes.
+                    <strong>Milestone tracking</strong> — deadlines and dependencies flagged early, with owners attached.
                   </span>
                 </li>
                 <li>
@@ -408,7 +492,7 @@ export default function LandingPage() {
                     <Icon d={ICONS.check} size={13} />
                   </span>
                   <span>
-                    <strong>Math &amp; tax validation</strong> between line items, tax, subtotal, and invoice total.
+                    <strong>Approvals &amp; handoffs</strong> — requests move through people with a recorded trail, no chasing required.
                   </span>
                 </li>
                 <li>
@@ -416,19 +500,19 @@ export default function LandingPage() {
                     <Icon d={ICONS.check} size={13} />
                   </span>
                   <span>
-                    <strong>Payment reconciliation</strong> for partial payments, overpayments, duplicates, and unmatched credits.
+                    <strong>Progress reporting</strong> — live dashboards give leadership a weekly pulse without status meetings.
                   </span>
                 </li>
               </ul>
             </div>
 
-            <div className="audit-panel">
+            <div className="audit-panel" data-reveal data-delay="0.12">
               <div className="audit-panel-head">
-                <span>Audit findings</span>
-                <span className="tag tag-indigo">Auto-run on ingest</span>
+                <span>Operations pulse</span>
+                <span className="tag tag-indigo">Live across teams</span>
               </div>
               <div className="audit-panel-body">
-                {AUDIT_ITEMS.map((item) => (
+                {OPS_ITEMS.map((item) => (
                   <div className="audit-item" key={item.title}>
                     <div>
                       <h4>{item.title}</h4>
@@ -442,17 +526,35 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Impact stats (ported from flowops-landing Stats) */}
+        <section className="section section-soft" style={{ paddingTop: 64, paddingBottom: 64 }} aria-label="FlowOps in numbers">
+          <div className="container">
+            <div className="section-head" data-reveal style={{ marginBottom: 28 }}>
+              <span className="placeholder-badge">Placeholder stats</span>
+            </div>
+            <div className="ops-stats">
+              {FLOW_STATS.map((s, i) => (
+                <div className="ops-stat" key={s.label} data-reveal data-delay={(i * 0.08).toFixed(2)}>
+                  <strong>{s.value}</strong>
+                  <span>{s.label}</span>
+                </div>
+              ))}
+            </div>
+            <p className="stats-note" data-reveal>*Placeholder figures for layout purposes — replace with audited metrics before publishing.</p>
+          </div>
+        </section>
+
         {/* Security */}
         <section className="section section-dark" id="security">
           <div className="container">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <div className="kicker">Security &amp; trust</div>
-              <h2>Your invoice data is sensitive. We treat it that way.</h2>
-              <p>Least-privilege mailbox access, isolated workspaces, and a complete activity log.</p>
+              <h2>Enterprise-grade control, without enterprise complexity</h2>
+              <p>Granular permissions, isolated workspaces, and a complete activity trail.</p>
             </div>
             <div className="security-grid">
-              {SECURITY.map((s) => (
-                <article className="security-card" key={s.title}>
+              {SECURITY.map((s, i) => (
+                <article className="security-card" key={s.title} data-reveal data-delay={(i * 0.08).toFixed(2)}>
                   <div className="feature-icon">
                     <Icon d={s.icon} />
                   </div>
@@ -467,14 +569,14 @@ export default function LandingPage() {
         {/* Pricing */}
         <section className="section section-soft" id="pricing">
           <div className="container">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <div className="kicker">Pricing</div>
-              <h2>Simple pricing that scales with your inbox</h2>
-              <p>Start free on real invoices. Upgrade when your team is ready for more volume and controls.</p>
+              <h2>Simple pricing that grows with your company</h2>
+              <p>Start free on real projects. Upgrade when your teams need more power and control.</p>
             </div>
             <div className="pricing-grid">
-              {PLANS.map((plan) => (
-                <article className={`price-card${plan.featured ? ' featured' : ''}`} key={plan.name}>
+              {PLANS.map((plan, i) => (
+                <article className={`price-card${plan.featured ? ' featured' : ''}`} key={plan.name} data-reveal data-delay={(i * 0.1).toFixed(2)}>
                   {plan.featured && <div className="price-badge">Most popular</div>}
                   <h3>{plan.name}</h3>
                   <p className="price-desc">{plan.desc}</p>
@@ -499,17 +601,44 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* Testimonials (ported from flowops-landing) */}
+        <section className="section" id="testimonials" aria-label="Testimonials">
+          <div className="container">
+            <div className="section-head" data-reveal>
+              <span className="placeholder-badge">Placeholder content</span>
+              <h2>Teams run differently with FlowOps</h2>
+              <p>The quotes below are placeholders showing layout and tone — swap in real customer stories and names before launch.</p>
+            </div>
+            <div className="features-grid testimonial-grid">
+              {TESTIMONIALS.map((t, i) => (
+                <figure className="feature-card testimonial-card" key={t.name} data-reveal data-delay={(i * 0.08).toFixed(2)}>
+                  <span className="t-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                  <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                  <figcaption className="t-author">
+                    <span className="t-avatar" aria-hidden="true">{t.initials}</span>
+                    <span>
+                      <strong>{t.name}</strong>
+                      <small>{t.role}</small>
+                    </span>
+                  </figcaption>
+                  <span className="t-tag">Placeholder</span>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="section" id="faq">
           <div className="container">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <div className="kicker">FAQ</div>
               <h2>Questions, answered</h2>
-              <p>Everything you need to know before connecting your first mailbox.</p>
+              <p>Everything you need to know before moving your company onto FlowOps.</p>
             </div>
             <div className="faq">
-              {FAQS.map((f) => (
-                <details key={f.q}>
+              {FAQS.map((f, i) => (
+                <details key={f.q} data-reveal data-delay={(i * 0.05).toFixed(2)}>
                   <summary>{f.q}</summary>
                   <p>{f.a}</p>
                 </details>
@@ -520,26 +649,26 @@ export default function LandingPage() {
 
         {/* Contact */}
         <section className="section section-soft" id="contact">
-          <div className="container contact-wrap">
+          <div className="container contact-wrap" data-reveal>
             <div className="contact-info">
               <div className="kicker">Talk to us</div>
-              <h2>See InvoiceFlow on your own invoices</h2>
+              <h2>See FlowOps running your operations</h2>
               <p>
-                We&apos;ll help you connect a mailbox, run your first audit, and see exactly which invoices need attention before
-                payment.
+                We&apos;ll help you structure your first workspace, migrate your existing projects, and see exactly how your
+                teams will work in FlowOps day to day.
               </p>
               <ul className="contact-points">
                 <li>
                   <Icon d={ICONS.sparkle} size={17} />
-                  30-minute walkthrough tailored to your AP workflow
+                  30-minute walkthrough tailored to your company&apos;s workflow
                 </li>
                 <li>
                   <Icon d={ICONS.upload} size={17} />
-                  We can review a sample of your invoice emails with you
+                  Guidance on migrating from spreadsheets and other tools
                 </li>
                 <li>
                   <Icon d={ICONS.inbox} size={17} />
-                  Guidance on Gmail OAuth or IMAP setup for your provider
+                  Best practices for teams, permissions, and automations
                 </li>
               </ul>
               <a className="btn btn-outline" href={REGISTER_URL}>
@@ -554,17 +683,17 @@ export default function LandingPage() {
         {/* CTA band */}
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="container">
-            <div className="cta-band">
+            <div className="cta-band" data-reveal>
               <div>
-                <h2>Ready to audit your next invoice?</h2>
-                <p>Create a workspace in under a minute. No demo data, no card required.</p>
+                <h2>Run the whole company from one workspace</h2>
+                <p>Free forever plan. No credit card required. Set up in minutes.</p>
               </div>
               <div className="cta-actions">
-                <a className="btn btn-white btn-lg" href={REGISTER_URL}>
-                  Start free
-                </a>
+                <MagneticLink className="btn btn-white btn-lg" href={REGISTER_URL}>
+                  Get started free
+                </MagneticLink>
                 <a className="btn btn-ghost btn-lg" href="#request-demo">
-                  Book a walkthrough
+                  Book a demo
                 </a>
               </div>
             </div>
@@ -577,10 +706,10 @@ export default function LandingPage() {
           <div className="footer-grid">
             <div className="footer-brand">
               <a className="brand" href="#top">
-                <span className="brand-mark">L</span>
-                InvoiceFlow AI
+                <span className="brand-mark">F</span>
+                FlowOps
               </a>
-              <p>Invoice email ingestion, extraction, payment reconciliation, and AP audit in one admin workspace.</p>
+              <p>Projects, tasks, docs, goals, chat, dashboards, and automations in one company operating workspace.</p>
             </div>
             <div className="footer-col">
               <h4>Product</h4>
@@ -603,13 +732,13 @@ export default function LandingPage() {
               <h4>Workspace</h4>
               <ul>
                 <li>
-                  <a href={LOGIN_URL}>Sign in</a>
+                  <a href={LOGIN_URL}>Log in</a>
                 </li>
                 <li>
                   <a href={REGISTER_URL}>Create account</a>
                 </li>
                 <li>
-                  <a href="#request-demo">Book a walkthrough</a>
+                  <a href="#request-demo">Book a demo</a>
                 </li>
               </ul>
             </div>
@@ -623,19 +752,18 @@ export default function LandingPage() {
                   <a href={`${APP_URL}/terms`}>Terms of Service</a>
                 </li>
                 <li>
-                  <a href={`${APP_URL}/privacy#google-user-data`}>Google data use</a>
+                  <a href="#security">Security &amp; trust</a>
                 </li>
               </ul>
             </div>
           </div>
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} InvoiceFlow AI. All rights reserved.</span>
-            <span>
-              Gmail data use complies with the Google API Services User Data Policy, including Limited Use.
-            </span>
+            <span>© {new Date().getFullYear()} FlowOps. All rights reserved.</span>
+            <span>One workspace for every team, project, and goal.</span>
           </div>
         </div>
       </footer>
+      <ScrollAnimations />
     </>
   );
 }

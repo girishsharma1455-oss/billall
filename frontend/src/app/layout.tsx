@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'InvoiceFlow AI — Invoice Email Ingestion & AP Audit',
+  title: 'FlowOps — Company Operations Workspace',
   description:
-    'InvoiceFlow AI reads invoice emails from Gmail or IMAP, extracts invoice data, reconciles payments, and audits accounts payable for duplicates, fraud, and PO mismatches.',
+    'FlowOps brings projects, tasks, docs, goals, chat, and dashboards into one workspace, so every team runs your company operations in sync.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
